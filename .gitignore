@@ -1,0 +1,6 @@
+node_modules/
+sites/
+outputs/
+workbench/Open-Workbench.html
+workbench/scene/*.blend
+workbench/scene/*.blend1

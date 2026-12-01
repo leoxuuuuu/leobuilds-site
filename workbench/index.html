@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leo Xu's electrical engineering portfolio. Explore the machines, prototypes and project evidence in his workbench.">
+  <meta name="theme-color" content="#222a28">
+  <title>Leo Xu | Engineering portfolio</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script>
+    if (location.protocol === 'file:' && !document.querySelector('meta[name="offline-workbench"]') && /\/index\.html$/i.test(location.pathname)) {
+      const page = new URL('Open-Workbench.html', location.href);
+      page.search = location.search;
+      page.hash = location.hash;
+      location.replace(page.href);
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#project-toggle">Skip to projects</a>
+  <header>
+    <a class="signature" href="#project-profile" aria-label="About Leo Xu">Leo Xu</a>
+    <span class="identity">Electrical engineering <i>/</i> Waterloo</span>
+    <nav aria-label="Main"><button id="project-toggle" type="button" aria-controls="projects" aria-expanded="false">Projects <span aria-hidden="true">▾</span></button><a id="contact" class="contact" hidden>Contact me</a></nav>
+  </header>
+  <main>
+    <section id="workbench" class="workspace" aria-label="Interactive engineering workshop" tabindex="-1">
+      <div class="working-area">
+        <div id="viewport" tabindex="-1">
+          <div id="stage" aria-label="Workshop scene">
+            <div id="photo-layer"><img id="workshop-image" src="./assets/view-wide.jpg" width="2160" height="1620" fetchpriority="high" alt="Inside Leo's workshop. The CNC router sits by the west window, electronics cover the centre bench, and a model aircraft, 3D printer and e-bike occupy the right bay."></div>
+            <div id="canvas-mount" aria-hidden="true"></div>
+            <div id="markers" aria-label="Workshop stations"></div>
+          </div>
+        </div>
+        <article id="details" aria-labelledby="detail-heading" hidden></article>
+      </div>
+      <div class="toolbar">
+        <button id="back" type="button" hidden>Back to workbench</button>
+        <span id="hint">Select a project on the bench</span>
+        <span id="mode-label" role="status">Workshop preview</span>
+        <div class="tools"><button id="ambience" type="button" aria-pressed="false" hidden>Pause motion</button><button type="button" id="reset-view" hidden>Reset view</button><button id="labels" type="button" aria-pressed="true">Labels on</button><a id="privacy-link" href="./privacy.html">Privacy</a></div>
+      </div>
+      <div id="station-list" aria-label="Station shortcuts"></div>
+    </section>
+    <section id="projects" aria-labelledby="projects-title" hidden>
+      <div class="list-heading"><h2 id="projects-title">Projects</h2><button type="button" id="close-projects" aria-label="Close project list">Close</button></div>
+      <div id="project-list"></div>
+    </section>
+    <dialog id="image-viewer" aria-labelledby="image-caption"><form method="dialog"><button type="button" id="image-scale" aria-pressed="false">Actual size</button> <button>Close image</button></form><figure><img id="large-image" alt=""><figcaption id="image-caption"></figcaption></figure></dialog>
+  </main>
+</body>
+</html>

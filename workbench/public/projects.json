@@ -1,0 +1,510 @@
+{
+  "profile": {
+    "name": "Leo Xu",
+    "headline": "Electrical engineering co-op · University of Waterloo",
+    "summary": "I’m an electrical engineering student at Waterloo. On MotionTrack I designed the case around the wiring, printed it and fitted the hardware. On our racing team I was the team manager and worked on the car from CAD to the CNC router.",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/leoxuuuuu"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/leo-xu-1ba0a7434/"
+      },
+      {
+        "label": "Résumé",
+        "url": "./assets/Leo-Xu-Resume.pdf"
+      }
+    ],
+    "contact": "l347xu@uwaterloo.ca",
+    "sections": [
+      {
+        "title": "Skiing",
+        "body": "I started skiing when I was eight, and I still look forward to it every winter. In one photo, you can see the runs from the base of the resort. The other was taken up on the mountain, where the trail opens up beneath a snowy ridge.",
+        "media": [
+          {
+            "src": "./assets/profile-skiing.jpg",
+            "caption": "A ski day in the mountains.",
+            "enlarge": true
+          },
+          {
+            "src": "./assets/profile-ski-resort.jpg",
+            "caption": "Looking up at the runs from the base of the resort.",
+            "enlarge": true
+          }
+        ]
+      },
+      {
+        "title": "Model UN",
+        "body": "I represented New Zealand on the Social, Humanitarian and Cultural Committee at NAIMUN in Washington, D.C. In my position paper, I looked at how agricultural support could give farmers in Latin America and the Caribbean an alternative to growing crops for the drug trade. I also wrote about arbitrary detention and how police training could help protect civil liberties. The photo is from inside the U.S. Capitol during the trip.",
+        "media": [
+          {
+            "src": "./assets/profile-capitol.jpg",
+            "caption": "Inside the U.S. Capitol during the NAIMUN trip.",
+            "enlarge": true
+          }
+        ]
+      },
+      {
+        "title": "!MPACT sports leadership seminar",
+        "body": "I went to the !MPACT sports leadership seminar at the University of Alberta with a friend. What stuck with me was how much a leader can do before anyone asks for help. Checking in with a quiet teammate or bringing someone new into the conversation can make it easier for them to feel like part of the team.",
+        "media": [
+          {
+            "src": "./assets/profile-impact.jpg",
+            "caption": "With a friend at the !MPACT seminar.",
+            "enlarge": true
+          }
+        ]
+      },
+      {
+        "title": "Lisa and Luna",
+        "body": "Lisa is my husky. I caught her curled up on the couch in a patch of sun. Luna is my Belgian shepherd, and she's the one sitting up and looking right at the camera.",
+        "media": [
+          {
+            "src": "./assets/profile-lisa.jpg",
+            "caption": "Lisa, my husky.",
+            "enlarge": true
+          },
+          {
+            "src": "./assets/profile-luna.jpg",
+            "caption": "Luna, my Belgian shepherd.",
+            "enlarge": true
+          }
+        ]
+      },
+      {
+        "title": "First aid and CPR",
+        "body": "I'm certified in Intermediate First Aid and CPR C/AED through the Canadian Red Cross. The training covered how to respond to an emergency, including when to start CPR and how to use an AED. The framed certificate has its own spot on the workshop wall."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "stem",
+      "short": "CNC & STEM Racing",
+      "title": "STEM Racing",
+      "discipline": "Project management · CAD · CFD · CNC machining",
+      "summary": "Our five-person team, Peak Performance Racing, designed, machined and raced a miniature car for STEM Racing, which was called F1 in Schools when we competed. I was the team manager.",
+      "role": "As team manager I ran our meetings, kept the Trello board and Gantt charts up to date, tracked deadlines, and wrote each month's agendas to match the RACI matrix. I also worked on the car. I took part in the design iterations, ran CFD on the body, and set up the cuts in Easel by Inventables. Before milling the foam bodies, we tested cut depth and speed on an old model block.",
+      "team": "CFD showed flow separation at the front wing and turbulence around the rear wheels, so the team reshaped the front wing and the wheel covers. We also cut mass. Hollow brass axles brought the axles from 7 g to 2.1 g, and our own 3D-printed wheels brought the wheels from 15 g to 11 g. For nationals we moved to a CNC router with a fourth axis, so we no longer had to turn the foam block by hand and shave off the sides it couldn't reach.",
+      "result": "At the 2024–25 Canadian Checkpoint, our regional round, we placed third in the Professional Class and won Best Engineered Car. We finished fourth at the North American finals.",
+      "sections": [
+        {
+          "title": "Running the project",
+          "body": "For nationals we had to deliver the car, a pit display, three portfolios, engineering drawings and a verbal presentation under 10 minutes. Everything was due March 26, and our sponsors had to approve it by March 31. Each deliverable had an acceptance checklist and one person responsible for it.\n\nEvery member, me included, sent the team a status report by email every two weeks. We built our risk register from a Google Form sent to the team, partners and sponsors, and rated each risk by likelihood and impact. We budgeted CAD 2,035 and spent CAD 1,998.14, not counting travel. Pit display printing ran over (CAD 410 against 300), while registration and car manufacturing came in under.\n\nTwo problems pushed the schedule. The CNC machine kept failing on the top cut, which held up manufacturing and put the quality of the bodies in doubt. We called an emergency meeting, added the fix to the RACI matrix and the Gantt chart, and used the spare model blocks we had bought because we'd listed a material shortage as a risk. Later, a teammate was sick for a week, and the person marked Accountable in the RACI took over their tasks."
+        }
+      ],
+      "note": "Both the clamped blank and the blue display body use our v16 STL. I’ve shown the tabs on the blank. The wheels and wings on the display model follow our finished-car render.",
+      "media": [
+        {
+          "src": "./assets/stem-car-20.jpg",
+          "caption": "Our number 20 car, with the blue foam body, printed wings and wheels, and sponsor decals.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/stem-cars-three.jpg",
+          "caption": "Two of our number 20 cars beside an earlier number 12 car.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/stem-award-third.jpg",
+          "caption": "Third place, Professional Class, at the 2024–25 Canadian Checkpoint.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/stem-award-best-engineered.jpg",
+          "caption": "Best Engineered Car, Professional Class, at the 2024–25 Canadian Checkpoint.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/stem-t20-finished.jpg",
+          "caption": "Our number 20 car with the Canadian flag, exposed axles and two-piece front wing.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/stem-t12.jpg",
+          "caption": "An earlier car from the team’s T12 drawing set.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/stem-t20-drawing.jpg",
+          "caption": "Team 20 assembly drawing.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/stem-cnc.jpg",
+          "caption": "CNC router and machining setup"
+        },
+        {
+          "src": "./assets/stem-cfd-streamlines.jpg",
+          "caption": "Team CFD streamline study"
+        },
+        {
+          "src": "./assets/stem-cnc-cut.jpg",
+          "caption": "Machining the car body"
+        },
+        {
+          "src": "./assets/stem-fusion-preview.png",
+          "caption": "Supplied Fusion car body preview"
+        },
+        {
+          "src": "./assets/stem-machining-blank.jpg",
+          "caption": "Machining the STEM Racing car body from a foam blank.",
+          "enlarge": true
+        }
+      ],
+      "links": [
+        {
+          "label": "Download Fusion body",
+          "url": "./assets/STEM-Racing-body.f3d"
+        },
+        {
+          "label": "Download v16 STL",
+          "url": "./assets/PEAK-v16.stl"
+        }
+      ]
+    },
+    {
+      "id": "ftc",
+      "short": "Spartan Apex Robotics",
+      "title": "Aries | Spartan Apex Robotics",
+      "discipline": "FIRST Tech Challenge · Team 18444 · 2025–26 DECODE",
+      "summary": "Our team built Aries to collect and carry up to three game balls. Two rollers laced with rubber bands pull each ball up an aluminum ramp.",
+      "role": "It was my first year on the team. I worked on CAD and documented our design concepts for the engineering portfolio. New ideas came up almost every day, so it was hard to keep track of where the robot stood. With the deadline close, I asked a teammate for help, and together we turned the scattered notes into one account of how Aries changed over the season.",
+      "team": "Our sponsor, Seebe Inc., waterjet-cut the aluminum sides for our chassis. We added flexible TPU bumpers after the plates took damage in matches. The bumpers also guide incoming balls toward the intake.",
+      "result": "The intake wheels kept catching in the holes in the game balls. We widened the wheels and thinned the walls of the spokes to about 2 mm so they could flex around a ball.",
+      "note": "The photos and CAD view come from our 2025–26 team portfolio and competitions. The robot in the workshop is an illustrative reconstruction from those references.",
+      "media": [
+        {
+          "src": "./assets/ftc-aries.jpg",
+          "caption": "Aries with the red 18444 number plate fitted. The openings in the aluminum sides expose the drive wheels and wiring.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/ftc-aries-front.jpg",
+          "caption": "Aries from the front at a competition, showing the rubber bands laced between the green rollers.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/ftc-chassis.jpg",
+          "caption": "Waterjet-cut aluminum chassis plates before the wheels and bumpers went on.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/ftc-midtake.jpg",
+          "caption": "Elastic bands stretched between printed rollers carry balls up the ramp. We called this section the midtake.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/ftc-capacity.jpg",
+          "caption": "Top view from our CAD model. The three purple game balls show how tightly the mechanisms fit around them.",
+          "enlarge": true
+        }
+      ]
+    },
+    {
+      "id": "analyzer",
+      "short": "DC power analyzer",
+      "title": "DC power analyzer",
+      "discipline": "Electronics · C++ · KiCad",
+      "summary": "A small bench meter I built to read DC voltage, current, power and energy while I test circuits.",
+      "role": "I built the breadboard prototype around a Raspberry Pi Pico, an INA226 power monitor and a 128×64 SSD1306 OLED. The sensor and screen share one I²C bus on GP0 and GP1. I wrote the firmware in Arduino C++. Once a second, the Pico reads the bus voltage, shunt voltage and current from the INA226, calculates power, adds it to a running energy total, and shows volts, milliamps and milliwatts on the OLED and over serial. If the screen or the sensor doesn't answer at startup, it says which one is missing and stops. The prototype uses a 0.1 Ω shunt configured for 0.5 A, and the firmware scales the bus voltage by 0.95. I worked out that correction by comparing the readings with a multimeter.",
+      "team": "After the breadboard worked, I designed a two-layer KiCad PCB and prepared the fabrication files and bill of materials.",
+      "result": "The PCB was designed for 0 to 24 V and up to 3 A. Those are design targets for the board. The breadboard prototype is set up for 0.5 A.",
+      "note": "The interactive board and breadboard in the workshop are illustrative reconstructions.",
+      "media": [
+        {
+          "src": "./assets/analyzer.jpg",
+          "caption": "Breadboard prototype",
+          "variant": "breadboard"
+        },
+        {
+          "src": "./assets/analyzer-display.jpg",
+          "caption": "Prototype OLED during a bench demo",
+          "variant": "breadboard"
+        },
+        {
+          "src": "./assets/analyzer-demo.mp4",
+          "poster": "./assets/analyzer-demo-poster.jpg",
+          "caption": "Bench demo: the OLED readout next to the serial monitor in the Arduino IDE.",
+          "type": "video",
+          "variant": "breadboard"
+        },
+        {
+          "src": "./assets/kicad-3d.jpg",
+          "caption": "Original KiCad 3D board view",
+          "variant": "pcb"
+        },
+        {
+          "src": "./assets/kicad-routing.jpg",
+          "caption": "KiCad copper and routing close-up",
+          "variant": "pcb"
+        },
+        {
+          "src": "./assets/kicad-editor.jpg",
+          "caption": "Original KiCad layout workspace",
+          "variant": "pcb"
+        }
+      ]
+    },
+    {
+      "id": "motiontrack",
+      "short": "MotionTrack",
+      "title": "MotionTrack",
+      "discipline": "Wearables · Fusion CAD · FDM · Sept–Dec 2026",
+      "summary": "Our four-person ECE 198 team built a forearm wearable that counts exercise reps and logs each set on an iPhone. The brief came from CCCARE, where people exercising between supervised sessions have to count and write down their own sets.",
+      "role": "I designed the hardware layout, modelled the case in Fusion, made the renders and printed the enclosure on an FDM printer. I wired the prototype and put the OLED in the lid so you can read the count with the case strapped to your forearm. The case also holds the motion sensor tight against the arm, so it moves with the forearm.",
+      "team": "An MPU6050 sends acceleration and rotation to an ESP32 over I²C, and the ESP32 counts the reps itself. A rep starts when the forearm rotates, has to pass a minimum tilt for the chosen exercise, and only counts when the arm comes back near its starting angle. Partial lifts and holds at the top don't add a rep. The OLED shows the count on a second I²C bus.\n\nIn the iPhone app you pick the exercise and target, which go to the wearable over Bluetooth LE, and the count comes back live. If Bluetooth drops during a set, the wearable keeps counting. When the set ends, the phone sends the exercise, rep count and time to our server, and holds the record until it has internet. The app can also estimate pulse with the phone camera. Power comes from a 9 V battery through a breadboard regulator that supplies the 3.3 V rail.",
+      "result": "In five trials against 50 reference reps per exercise, the wearable counted 45 biceps curls (90%), 42 shoulder presses (84%) and 40 back rows (80%). These compare total counts, so a missed rep and an extra one can cancel out. The next round of tests would vary strap position, speed and range of motion.",
+      "note": "The phone demo includes an example BPM reading. My Fusion render and exploded assembly show how the case fits together.",
+      "media": [
+        {
+          "src": "./assets/motiontrack-review-render.jpg",
+          "caption": "My Fusion render of the case with the OLED fitted in the lid.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/motiontrack-fusion.png",
+          "caption": "The lid and lower case in my Fusion file.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/motiontrack.jpg",
+          "caption": "Finished wearable and arm strap"
+        },
+        {
+          "src": "./assets/motiontrack-wiring.jpg",
+          "caption": "Prototype hardware layout and wiring"
+        },
+        {
+          "src": "./assets/motiontrack-cad-exploded.mp4",
+          "poster": "./assets/motiontrack-assembly-poster.png",
+          "caption": "Fusion enclosure and exploded assembly",
+          "type": "video"
+        },
+        {
+          "src": "./assets/MotionTrack_Hardware.png",
+          "caption": "Hardware and wiring diagram"
+        },
+        {
+          "src": "./assets/MotionTrack_Software.png",
+          "caption": "Rep counting, Bluetooth and sync"
+        },
+        {
+          "src": "./assets/motiontrack-slide5-video.mp4",
+          "caption": "Illustrative iPhone workflow and pulse screen",
+          "type": "video"
+        }
+      ],
+      "materials": [
+        "ESP32 DOIT DevKit V1",
+        "MPU6050 motion sensor",
+        "SSD1306 OLED",
+        "9 V battery and 3.3 V breadboard power module",
+        "FDM enclosure and nylon arm strap"
+      ],
+      "links": [
+        {
+          "label": "Download my Fusion enclosure",
+          "url": "./assets/MotionTrack-enclosure.f3d"
+        }
+      ]
+    },
+    {
+      "id": "bike",
+      "short": "Stealth e-bike",
+      "title": "Stealth e-bike",
+      "discipline": "Motor controls · EMI · Team leadership",
+      "summary": "This term, Electrium Mobility is repairing the electronics and wiring on its Stealth e-bike, with a deadline of December 2, 2026.",
+      "role": "I'm the electrical subteam lead and coordinate its 13 members. I write our meeting summaries, set up the spreadsheets where members choose tasks and share parts and resources, and made the Gantt chart for the repair. I researched ways to reduce EMI, including separating cables, shielding and ferrite cores, and worked on the plan for the VESC, motor and Hall sensor wiring.",
+      "team": "We took the plug-in wiring off the screen and motor controller and left the soldered joints in place. We found a broken 6-pin Hall sensor connector. Continuity checks on the Hall sensor and the OLED wiring passed. We traced the buck converter to the ESP8266 and checked whether the motor controller already has a 5 V converter built in. The old ESP8266 looked worn, so we ran the screen code on an ESP32 on a breadboard and checked whether it fits in the bike.",
+      "result": "Choosing tasks, reviewing the GitHub files and sketching the wiring, testing the ESP32 fit, and preparing parts are done. The rest of the plan is to assemble and wire the bike, put the screen code on it, test the sensors, controller communication and EMI, then run full-system tests and final fixes before December 2.",
+      "note": "The diagrams are our preliminary wiring plan. The workshop frame and controller are illustrative. The rear wheel photo comes from team footage.",
+      "media": [
+        {
+          "src": "./assets/bike-wiring-1.jpg",
+          "caption": "Preliminary power distribution diagram.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/bike-wiring-2.jpg",
+          "caption": "Preliminary control and signal wiring diagram.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/bike-bay.jpg",
+          "caption": "Stealth stripped down in our team's bay for the wiring repair, with the rear hub wheel off the frame.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/bike-screen-test.mp4",
+          "poster": "./assets/bike-screen-test-poster.jpg",
+          "caption": "Testing the screen code on a breadboard before it goes back on the bike.",
+          "type": "video"
+        },
+        {
+          "src": "./assets/bike-hub-test.mp4",
+          "poster": "./assets/bike-hub-test-poster.jpg",
+          "caption": "The rear hub motor running on the stand during the repair. It turns under power, but it doesn't run smoothly yet.",
+          "type": "video"
+        },
+        {
+          "src": "./assets/bike-gantt.png",
+          "caption": "My repair schedule. Green tasks are finished.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/bike.jpg",
+          "caption": "Actual rear wheel, hub and cabling from team footage"
+        }
+      ],
+      "links": [
+        {
+          "label": "Open the original wiring PDF",
+          "url": "./assets/stealth-wiring.pdf"
+        },
+        {
+          "label": "Team project repository",
+          "url": "https://github.com/Electrium-Mobility/Stealth-Bike-F26"
+        },
+        {
+          "label": "Team CAD repository",
+          "url": "https://github.com/Electrium-Mobility/S25Bike_CAD"
+        }
+      ]
+    },
+    {
+      "id": "printer",
+      "short": "FDM printer",
+      "title": "FDM prototyping",
+      "discipline": "Rapid prototyping · Enclosure assembly",
+      "summary": "I used FDM printing to make the MotionTrack case. You can watch the carriage trace a short illustrative pass on the workbench.",
+      "role": "I printed the enclosure and fitted the wearable hardware into the prototype. The assembly animation in MotionTrack shows where the electronics and lid sit.",
+      "note": "The printer model and print-head path are illustrative. Open MotionTrack for the actual enclosure.",
+      "related": "motiontrack",
+      "media": [
+        {
+          "src": "./assets/motiontrack.jpg",
+          "caption": "The printed MotionTrack enclosure"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Resin prototypes for STEM Racing",
+          "body": "We resin-printed prototype parts for our STEM Racing car. They let us check the shapes before we chose a different material for the parts on the race car.",
+          "media": [
+            {
+              "src": "./assets/printing-resin-machine.jpg",
+              "caption": "The resin printer with its orange cover closed.",
+              "enlarge": true
+            },
+            {
+              "src": "./assets/printing-resin-part.jpg",
+              "caption": "A resin prototype part for the STEM Racing car.",
+              "enlarge": true
+            },
+            {
+              "src": "./assets/printing-resin-detail.jpg",
+              "caption": "A closer look at the resin prototypes.",
+              "enlarge": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "livery",
+      "short": "737 livery",
+      "title": "PMDG 737 livery",
+      "discipline": "Texture work · Flight simulation · Video editing",
+      "summary": "A paint scheme for the PMDG 737-800 in Microsoft Flight Simulator, based on my school, Strathcona-Tweedsmuir. I made it in early 2024 for my MYP Personal Project.",
+      "role": "I painted the scheme in Photoshop on PMDG's paint kit, using Intel Texture Works to open the DDS textures. The green, blue and gold follow the school colours, and the belly has a word cloud of the school's values. I exported it as a PTP file, loaded it in the simulator, and fixed a reflection problem on one side of the plane. I also edited a video of the finished aircraft.",
+      "note": "The workshop airliner is an illustrative miniature. The screenshots show the actual simulator livery.",
+      "media": [
+        {
+          "src": "./assets/737-Livery.jpg",
+          "caption": "Blender study of the 737-800 in my school livery.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/livery-flight.jpg",
+          "caption": "Finished livery in Microsoft Flight Simulator",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/livery-fuselage.jpg",
+          "caption": "Fuselage lettering and paint details in the simulator.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/livery-paint-kit.jpg",
+          "caption": "Paint-kit development"
+        }
+      ],
+      "links": [
+        {
+          "label": "Watch my edit on YouTube",
+          "url": "https://youtu.be/ZEvZCfxaN48"
+        }
+      ]
+    },
+    {
+      "id": "marker",
+      "short": "Refillable marker",
+      "title": "IMPO refillable marker",
+      "discipline": "Product design · Physical prototyping",
+      "summary": "I worked on a whiteboard marker you can refill through the back. The challenge was getting ink into the barrel without spilling it when you pulled the cartridge out.",
+      "role": "I tried a removable funnel after the first prototype leaked. The funnel helped with spills, but it slipped during filling. A stiffer cap with low infill also broke.",
+      "result": "My next design called for a tube that fit the barrel and more infill in the cap.",
+      "note": "The pencil cup is a workshop prop. The pages below come from my marker design portfolio.",
+      "media": [
+        {
+          "src": "./assets/marker-1.jpg",
+          "caption": "IMPO Markers concept portfolio.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/marker-2.jpg",
+          "caption": "First refill prototype and test notes.",
+          "enlarge": true
+        },
+        {
+          "src": "./assets/marker-3.jpg",
+          "caption": "Funnel and cap trials.",
+          "enlarge": true
+        }
+      ]
+    },
+    {
+      "id": "uwasic",
+      "short": "UWASIC",
+      "title": "UWASIC digital verification",
+      "discipline": "Verilog · Python · cocotb",
+      "summary": "I verify RTL for UWASIC, Waterloo's ASIC design team. I started with an SPI peripheral in Verilog for my onboarding project, then wrote testbenches for TinyTracer, the team's raytracer chip.",
+      "role": "On TinyTracer I wrote Python and cocotb testbenches for the ALU and worked on AIS testing for the raytracer.\n\nFor onboarding, I wrote an SPI peripheral that takes 16-bit commands (a write bit, a 7-bit address and 8 bits of data) on SCLK, COPI and an active-low chip select. Each input goes through a two-stage synchronizer, and the design detects SCLK rising edges on the 10 MHz system clock. It only writes a register when exactly 16 bits have arrived and the write bit is set, and it ignores unknown addresses. Five registers turn the 16 outputs on, choose which ones follow the PWM signal, and set the shared duty cycle. I connected them to the PWM module that came with the template and filled in the Tiny Tapeout pin descriptions.",
+      "result": "My onboarding tests check register writes and ignored transactions, a PWM frequency of 3 kHz within 1%, and duty cycles of 0, 50 and 100%. They also check that an output stays low when it's disabled and stays high when PWM is turned off for it.",
+      "note": "The monitor shows an illustrative ray-traced scene and example timing traces.",
+      "links": [
+        {
+          "label": "View my onboarding repository",
+          "url": "https://github.com/leoxuuuuu/onboarding-start"
+        }
+      ]
+    },
+    {
+      "id": "cpr",
+      "short": "First aid and CPR certificate",
+      "title": "First aid and CPR",
+      "discipline": "Canadian Red Cross certification",
+      "summary": "I earned my Intermediate First Aid and CPR C/AED certification in Ontario. It was issued in September 2026 and is valid through September 2029.",
+      "media": [
+        {
+          "src": "./assets/cpr-redacted.png",
+          "caption": "Canadian Red Cross certificate with the number redacted.",
+          "enlarge": true
+        }
+      ]
+    }
+  ]
+}
