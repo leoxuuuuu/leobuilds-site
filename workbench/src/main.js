@@ -405,7 +405,7 @@ async function boot() {
         open.append(el('span', project.title), el('small', project.discipline));
         shortcuts.append(open);
       }
-      note.append(shortcuts);
+      note.append(el('p', 'Open a project:', 'employer-prompt'), shortcuts);
     }
     document.querySelector('.working-area').append(note);
   }

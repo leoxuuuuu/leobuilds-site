@@ -149,11 +149,12 @@ header nav{gap:12px}
 .employer-head h2{font:400 1.25rem Georgia,serif;margin:0}
 .employer-close{font:inherit;font-size:.73rem;color:inherit;border:1px solid #738276;background:transparent;padding:5px 8px}
 .employer-text{font:.84rem/1.5 "Segoe UI",Arial,sans-serif;color:#e4e6dc;margin:0 0 8px}
+.employer-prompt{font-size:.7rem;color:#c3c9bc;margin:2px 0 4px}
 .employer-links{display:grid}
 .employer-link{display:block;width:100%;min-width:0;text-align:left;color:inherit;border:0;border-top:1px solid #6d796c;background:transparent;padding:8px 0}
-.employer-link span{display:block;font-size:1rem;line-height:1.2}
+.employer-link span{display:block;font-size:1rem;line-height:1.25;text-decoration:underline;text-decoration-color:#9aa592;text-underline-offset:.22em}
 .employer-link small{display:block;color:#d3d8cb;font-size:.7rem}
-.employer-link:hover span{text-decoration:underline;text-underline-offset:.2em}
+.employer-link:hover{background:rgba(234,232,218,.08)}.employer-link:hover span{text-decoration-color:currentColor}
 .has-detail .employer-note{display:none}
 .marker.featured{z-index:2}
 .marker.featured:before{background:#bc692e;border-color:#f3e2c8;box-shadow:0 0 0 4px rgba(232,170,96,.38),0 0 14px 4px rgba(232,170,96,.45)}
