@@ -167,7 +167,8 @@
           "label": "Download v16 STL",
           "url": "./assets/PEAK-v16.stl"
         }
-      ]
+      ],
+      "thumb": "./assets/stem-car-20.jpg"
     },
     {
       "id": "ftc",

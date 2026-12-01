@@ -21,5 +21,68 @@
       ]
     },
     "name": "Spaceium"
+  },
+  "alstom": {
+    "name": "Alstom",
+    "note": "Hi Alstom team, thanks for stopping by. For a coordination role, I've marked the Stealth e-bike and STEM Racing, where I handled the planning, schedules and team coordination. Everything else is in the Projects menu.",
+    "projects": [
+      "project-bike",
+      "project-stem"
+    ],
+    "openFirst": null,
+    "highlights": {
+      "project-bike": [
+        "I'm the electrical subteam lead and coordinate its 13 members",
+        "made the Gantt chart for the repair"
+      ],
+      "project-stem": [
+        "As team manager I ran our meetings, kept the Trello board and Gantt charts up to date, tracked deadlines",
+        "Before milling the foam bodies, we tested cut depth and speed on an old model block"
+      ]
+    }
+  },
+  "amrize": {
+    "name": "Amrize",
+    "note": "Hi Amrize team, thanks for stopping by. I've marked the Stealth e-bike, DC power analyzer and STEM Racing, which have the most troubleshooting, documentation and project coordination. Everything else is in the Projects menu.",
+    "projects": [
+      "project-bike",
+      "project-analyzer",
+      "project-stem"
+    ],
+    "openFirst": null,
+    "highlights": {
+      "project-bike": [
+        "I checked continuity on the Hall sensor and OLED wiring and traced the power distribution from the buck converter to the ESP8266",
+        "We found a broken 6-pin Hall sensor connector"
+      ],
+      "project-analyzer": [
+        "prepared the fabrication files and bill of materials",
+        "I worked out that correction by comparing the readings with a multimeter"
+      ],
+      "project-stem": [
+        "kept the Trello board and Gantt charts up to date, tracked deadlines"
+      ]
+    }
+  },
+  "seaspan": {
+    "name": "Seaspan",
+    "note": "Hi Seaspan team, thanks for stopping by. I've marked the Stealth e-bike, STEM Racing and DC power analyzer, where I kept the team's records, schedules and build files organized. Everything else is in the Projects menu.",
+    "projects": [
+      "project-bike",
+      "project-stem",
+      "project-analyzer"
+    ],
+    "openFirst": null,
+    "highlights": {
+      "project-bike": [
+        "I write our meeting summaries, set up the spreadsheets where members choose tasks and share parts and resources"
+      ],
+      "project-stem": [
+        "kept the Trello board and Gantt charts up to date, tracked deadlines, and wrote each month's agendas"
+      ],
+      "project-analyzer": [
+        "prepared the fabrication files and bill of materials"
+      ]
+    }
   }
 }
