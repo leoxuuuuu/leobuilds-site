@@ -167,3 +167,4 @@ mark.employer-mark{background:linear-gradient(transparent 38%,rgba(240,196,120,.
 @media(max-width:740px){.employer-note{top:10px;left:10px;width:calc(100% - 20px);padding:11px 14px 12px}.employer-text{font-size:.83rem}.employer-link small{display:none}}
 .employer-view.has-detail #markers{visibility:hidden}
 .employer-link span{white-space:nowrap;flex:none}.employer-link small{min-width:0}
+.employer-links>.employer-link{min-width:0}.employer-link small{flex:1 1 auto;text-align:right}
