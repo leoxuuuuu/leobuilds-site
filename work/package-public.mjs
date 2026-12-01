@@ -22,7 +22,15 @@ for(const project of [...config.projects,config.profile]){
   for(const item of media) for(const path of [item.src,item.poster]) if(path?.startsWith('./')) assets.add(path);
   for(const link of project.links ?? []) if(link.url.startsWith('./')) assets.add(link.url);
 }
-const files = ['projects.json','privacy.html',...assets];
+let employers = {};
+try { employers = JSON.parse(await read('public/employers.json')); } catch {}
+const projectText = new Map(config.projects.map(p => [p.id, [p.summary,p.role,p.team,p.result].filter(Boolean).join('\n').toLowerCase()]));
+for (const [code, entry] of Object.entries(employers)) {
+  for (const id of entry.projects ?? []) if (!projectText.has(id.replace(/^project-/,''))) console.warn(`Warning: employer "${code}" lists unknown project ${id}`);
+  for (const [id, phrases] of Object.entries(entry.highlights ?? {})) for (const phrase of phrases)
+    if (!(projectText.get(id.replace(/^project-/,'')) ?? '').includes(phrase.toLowerCase())) console.warn(`Warning: employer "${code}" highlight not found in ${id}: "${phrase}"`);
+}
+const files = ['projects.json','employers.json','privacy.html',...assets];
 for(const path of files){
   const target = resolve(dist,path);
   await mkdir(dirname(target),{recursive:true});

@@ -20,6 +20,11 @@ const requests = ['./projects.json', './assets/hotspots.json'].map(async (path) 
   if (!response.ok) throw new Error('Unable to load ' + path);
   return response.json();
 });
+// Optional employer view: leobuilds.ca/?for=<company> emphasises the listed projects. Nothing here is counted or sent anywhere.
+const employerCode = (() => { try { return (new URLSearchParams(location.search).get('for') || '').trim().toLowerCase(); } catch { return ''; } })();
+const employerRequest = employerCode
+  ? fetch(asset('./employers.json')).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+  : Promise.resolve({});
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -44,6 +49,31 @@ function link(label, url, className) {
   }
   node.target = '_blank';
   node.rel = 'noopener noreferrer';
+  return node;
+}
+
+let highlightPhrases = [];
+function paragraph(text, className) {
+  const node = el('p', '', className);
+  const phrases = highlightPhrases.filter(Boolean);
+  if (!phrases.length) { node.textContent = text; return node; }
+  const lower = text.toLowerCase();
+  const ranges = [];
+  for (const phrase of phrases) {
+    let at = lower.indexOf(phrase.toLowerCase());
+    while (at >= 0) {
+      if (!ranges.some(([a, b]) => at < b && at + phrase.length > a)) ranges.push([at, at + phrase.length]);
+      at = lower.indexOf(phrase.toLowerCase(), at + phrase.length);
+    }
+  }
+  ranges.sort((a, b) => a[0] - b[0]);
+  let last = 0;
+  for (const [a, b] of ranges) {
+    if (a > last) node.append(text.slice(last, a));
+    node.append(el('mark', text.slice(a, b), 'employer-mark'));
+    last = b;
+  }
+  if (last < text.length) node.append(text.slice(last));
   return node;
 }
 
@@ -76,6 +106,10 @@ function imageOrVideo(item) {
 
 async function boot() {
   const [{projects, profile}, layout] = await Promise.all(requests);
+  const employers = await employerRequest;
+  const employer = employerCode ? Object.entries(employers ?? {}).find(([key]) => key.toLowerCase() === employerCode)?.[1] : undefined;
+  const plainId = (key) => String(key).replace(/^project-/, '');
+  const featured = (employer?.projects ?? []).map(plainId).filter((id) => projects.some((project) => project.id === id));
   const all = [...projects, {id: 'profile', short: 'Laptop', title: profile.name}];
   const byId = new Map(all.map((project) => [project.id, project]));
   const pinNodes = new Map();
@@ -161,7 +195,7 @@ async function boot() {
   function section(title, body) {
     if (!body) return;
     details.append(el('h3', title));
-    for (const paragraph of body.split(/\n\s*\n/)) details.append(el('p', paragraph.trim()));
+    for (const part of body.split(/\n\s*\n/)) details.append(paragraph(part.trim()));
   }
 
   function showSections(sections) {
@@ -183,7 +217,7 @@ async function boot() {
   }
 
   function showProject(project) {
-    details.append(el('p', project.summary));
+    details.append(paragraph(project.summary));
     if(project.id==='bike'){
       const ride=button('Watch the cyclist outside','pill',()=>{
         if(viewer && !reduced.matches && !paused){viewer.ride();ride.textContent='Replay the lakeside ride';}
@@ -288,6 +322,7 @@ async function boot() {
     }
     const project = byId.get(selected);
     countProject(selected);
+    highlightPhrases = Object.entries(employer?.highlights ?? {}).find(([key]) => plainId(key) === selected)?.[1] ?? [];
     details.replaceChildren(el('p', project.discipline ?? 'Profile', 'eyebrow'));
     const heading = el('h2', project.title);
     heading.id = 'detail-heading';
@@ -342,6 +377,27 @@ async function boot() {
     });
     get('project-list').append(row);
   }
+  if (featured.length) {
+    workspace.classList.add('employer-view');
+    const list = get('project-list');
+    for (const id of [...featured].reverse()) {
+      const row = list.querySelector('a[href="#project-' + id + '"]');
+      if (row) { row.classList.add('featured'); list.prepend(row); }
+      pinNodes.get(id)?.classList.add('featured');
+      const station = stationNodes.get(id);
+      if (station) { station.classList.add('featured'); get('station-list').prepend(station); }
+    }
+  }
+  if (employer?.note) {
+    const note = el('aside', '', 'employer-note');
+    note.setAttribute('aria-label', 'Note for this visit');
+    note.append(el('p', employer.note));
+    const shortcuts = el('div', '', 'employer-links');
+    for (const id of featured) shortcuts.append(button(byId.get(id).short, 'pill', (event) => navigate(id, event.currentTarget)));
+    if (featured.length) note.append(shortcuts);
+    note.append(button('Close', 'employer-close', () => { note.remove(); toggle.focus({preventScroll: true}); }));
+    document.querySelector('.working-area').append(note);
+  }
   const syncHash = () => {
     if(location.hash==='#projects'){showMenu(true,true);return;}
     const match = location.hash.match(/^#project-([a-z]+)$/);
@@ -369,6 +425,8 @@ async function boot() {
   reduced.addEventListener('change', syncPrintControl);
   fallbackMarkers();
   syncHash();
+  const openFirst = employer?.openFirst ? plainId(employer.openFirst) : '';
+  if (openFirst && !selected && !location.hash && byId.has(openFirst)) navigate(openFirst);
 
   async function start3D() {
     if (viewer || retry || new URLSearchParams(location.search).has('still')) return;

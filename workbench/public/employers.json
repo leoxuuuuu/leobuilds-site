@@ -1,0 +1,20 @@
+{
+  "spaceium": {
+    "note": "Hi Spaceium team, thanks for taking a look. For the electrical intern role, the closest matches are the Stealth e-bike wiring and the DC power analyzer, plus the hardware layout and wiring on MotionTrack.",
+    "projects": ["project-bike", "project-analyzer", "project-motiontrack"],
+    "openFirst": null,
+    "highlights": {
+      "project-bike": [
+        "researched ways to reduce EMI, including separating cables, shielding and ferrite cores",
+        "worked on the plan for the VESC, motor and Hall sensor wiring"
+      ],
+      "project-analyzer": [
+        "designed a two-layer KiCad PCB and prepared the fabrication files and bill of materials"
+      ],
+      "project-motiontrack": [
+        "designed the hardware layout",
+        "I wired the prototype"
+      ]
+    }
+  }
+}
