@@ -142,19 +142,13 @@ header nav{gap:12px}
 .marker[data-id="profile"] > span { top: calc(50% - 11.5px); left: calc(50% + 11px); font-size: 11px; line-height: 23px; }
 .marker[data-id="cpr"] > span { left: auto; right: calc(50% + 9px); border-right: 0; border-left: 1px solid #c4c8b5; }
 
-/* Employer view (?for=company): emphasis only, the text stays the same. Styled like the Projects list. */
+/* Employer view (?for=company): emphasis only, the text stays the same. A flat notice strip, no card. */
 .working-area{position:relative}
-.employer-note{position:absolute;z-index:6;top:12px;left:clamp(10px,3vw,58px);width:min(332px,calc(100% - 20px));padding:12px 18px 8px;color:#f1efe5;background:rgba(35,48,42,.94);border:1px solid #889281}
-.employer-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
-.employer-head h2{font:400 1.25rem Georgia,serif;margin:0}
-.employer-close{font:inherit;font-size:.73rem;color:inherit;border:1px solid #738276;background:transparent;padding:5px 8px}
-.employer-text{font:.84rem/1.5 "Segoe UI",Arial,sans-serif;color:#e4e6dc;margin:0 0 8px}
-.employer-prompt{font-size:.7rem;color:#c3c9bc;margin:2px 0 4px}
-.employer-links{display:grid}
-.employer-link{display:block;width:100%;min-width:0;text-align:left;color:inherit;border:0;border-top:1px solid #6d796c;background:transparent;padding:8px 0}
-.employer-link span{display:block;font-size:1rem;line-height:1.25;text-decoration:underline;text-decoration-color:#9aa592;text-underline-offset:.22em}
-.employer-link small{display:block;color:#d3d8cb;font-size:.7rem}
-.employer-link:hover{background:rgba(234,232,218,.08)}.employer-link:hover span{text-decoration-color:currentColor}
+.employer-note{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:baseline;gap:18px;padding:9px clamp(18px,3vw,58px);background:var(--paper);color:var(--ink);border-bottom:1px solid var(--rule)}
+.employer-note p{margin:0;flex:1;font:.84rem/1.45 "Segoe UI",Arial,sans-serif}
+.employer-note a{text-underline-offset:.2em}
+.employer-close{flex:none;border:0;background:transparent;padding:2px 0;font-size:.8rem;text-decoration:underline;text-underline-offset:.23em}
+@media(max-width:740px){.employer-note{padding:8px 14px;gap:12px}.employer-note p{font-size:.8rem}}
 .has-detail .employer-note{display:none}
 .marker.featured{z-index:2}
 .marker.featured:before{background:#bc692e;border-color:#f3e2c8;box-shadow:0 0 0 4px rgba(232,170,96,.38),0 0 14px 4px rgba(232,170,96,.45)}
@@ -165,18 +159,4 @@ header nav{gap:12px}
 .station-button.featured{color:#f0c58d}
 #projects .project-row.featured h3:after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;vertical-align:middle;background:#e2a35c}
 mark.employer-mark{background:linear-gradient(transparent 38%,rgba(240,196,120,.7) 38%);color:inherit;padding:0 1px}
-@media(max-width:740px){.employer-note{top:10px;left:10px;width:calc(100% - 20px)}.employer-link small{display:none}}
 .employer-view.has-detail #markers{visibility:hidden}
-/* Note shapes: the bench's own "+" station marker on each row, and drafting-frame corner ticks on the panel */
-.employer-link{display:grid;grid-template-columns:19px 1fr;column-gap:11px;align-items:start}
-.employer-link:before{content:"+";grid-row:1 / span 2;margin-top:1px;font:500 16px/19px Arial,sans-serif;text-align:center;color:#f3f1e4;width:19px;height:19px;background:#29322f;border:1px solid #d8ddca}
-.employer-link:hover:before,.employer-link:focus-visible:before{background:#104d54}
-.employer-link span,.employer-link small{grid-column:2}
-.employer-note{background-image:
-  linear-gradient(#cfd5c5,#cfd5c5),linear-gradient(#cfd5c5,#cfd5c5),
-  linear-gradient(#cfd5c5,#cfd5c5),linear-gradient(#cfd5c5,#cfd5c5),
-  linear-gradient(#cfd5c5,#cfd5c5),linear-gradient(#cfd5c5,#cfd5c5),
-  linear-gradient(#cfd5c5,#cfd5c5),linear-gradient(#cfd5c5,#cfd5c5);
-  background-size:12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px;
-  background-position:5px 5px,5px 5px,calc(100% - 5px) 5px,calc(100% - 5px) 5px,5px calc(100% - 5px),5px calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) calc(100% - 5px);
-  background-repeat:no-repeat;background-color:rgba(35,48,42,.94)}

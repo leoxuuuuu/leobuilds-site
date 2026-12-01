@@ -389,24 +389,26 @@ async function boot() {
     }
   }
   if (employer?.note) {
+    // A plain notice strip along the top of the workshop. Project names in the note become links.
     const note = el('aside', '', 'employer-note');
     note.setAttribute('aria-label', 'Note for this visit');
-    const code = Object.keys(employers).find((key) => key.toLowerCase() === employerCode);
-    const head = el('div', '', 'employer-head');
+    const text = el('p');
+    let rest = employer.note;
+    const names = featured.map((id) => [id, byId.get(id).short]).filter(([, name]) => rest.includes(name));
+    while (rest) {
+      const hits = names.map(([id, name]) => [id, name, rest.indexOf(name)]).filter(([, , at]) => at >= 0).sort((a, b) => a[2] - b[2]);
+      if (!hits.length) { text.append(rest); break; }
+      const [id, name, at] = hits[0];
+      text.append(rest.slice(0, at));
+      const open = el('a', name);
+      open.href = '#project-' + id;
+      open.addEventListener('click', (event) => { event.preventDefault(); navigate(id, open); });
+      text.append(open);
+      rest = rest.slice(at + name.length);
+    }
     const close = button('Close', 'employer-close', () => { note.remove(); toggle.focus({preventScroll: true}); });
     close.setAttribute('aria-label', 'Close note');
-    head.append(el('h2', 'For ' + (employer.name || code)), close);
-    note.append(head, el('p', employer.note, 'employer-text'));
-    if (featured.length) {
-      const shortcuts = el('div', '', 'employer-links');
-      for (const id of featured) {
-        const project = byId.get(id);
-        const open = button('', 'employer-link', (event) => navigate(id, event.currentTarget));
-        open.append(el('span', project.title), el('small', project.discipline));
-        shortcuts.append(open);
-      }
-      note.append(el('p', 'Open a project:', 'employer-prompt'), shortcuts);
-    }
+    note.append(text, close);
     document.querySelector('.working-area').append(note);
   }
   const syncHash = () => {
