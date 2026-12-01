@@ -391,11 +391,21 @@ async function boot() {
   if (employer?.note) {
     const note = el('aside', '', 'employer-note');
     note.setAttribute('aria-label', 'Note for this visit');
-    note.append(el('p', employer.note));
-    const shortcuts = el('div', '', 'employer-links');
-    for (const id of featured) shortcuts.append(button(byId.get(id).short, 'pill', (event) => navigate(id, event.currentTarget)));
-    if (featured.length) note.append(shortcuts);
-    note.append(button('Close', 'employer-close', () => { note.remove(); toggle.focus({preventScroll: true}); }));
+    const code = Object.keys(employers).find((key) => key.toLowerCase() === employerCode);
+    note.append(el('p', 'A note for ' + (employer.name || code), 'employer-eyebrow'), el('p', employer.note, 'employer-text'));
+    if (featured.length) {
+      const shortcuts = el('div', '', 'employer-links');
+      for (const id of featured) {
+        const project = byId.get(id);
+        const open = button('', 'employer-link', (event) => navigate(id, event.currentTarget));
+        open.append(el('span', project.short), el('small', project.discipline));
+        shortcuts.append(open);
+      }
+      note.append(shortcuts);
+    }
+    const close = button('\u00d7', 'employer-close', () => { note.remove(); toggle.focus({preventScroll: true}); });
+    close.setAttribute('aria-label', 'Close note');
+    note.append(close);
     document.querySelector('.working-area').append(note);
   }
   const syncHash = () => {

@@ -1,6 +1,6 @@
 {
   "spaceium": {
-    "note": "Hi Spaceium team, thanks for taking a look. For the electrical intern role, the closest matches are the Stealth e-bike wiring and the DC power analyzer, plus the hardware layout and wiring on MotionTrack.",
+    "note": "Hi Spaceium team, thanks for stopping by. Since the role is electrical, I've marked the three projects with the most wiring and circuit work. Everything else is in the Projects menu.",
     "projects": [
       "project-bike",
       "project-analyzer",
@@ -19,6 +19,7 @@
         "designed the hardware layout",
         "I wired the prototype"
       ]
-    }
+    },
+    "name": "Spaceium"
   }
 }
