@@ -167,3 +167,16 @@ header nav{gap:12px}
 mark.employer-mark{background:linear-gradient(transparent 38%,rgba(240,196,120,.7) 38%);color:inherit;padding:0 1px}
 @media(max-width:740px){.employer-note{top:10px;left:10px;width:calc(100% - 20px)}.employer-link small{display:none}}
 .employer-view.has-detail #markers{visibility:hidden}
+/* Note shapes: the bench's own "+" station marker on each row, and drafting-frame corner ticks on the panel */
+.employer-link{display:grid;grid-template-columns:19px 1fr;column-gap:11px;align-items:start}
+.employer-link:before{content:"+";grid-row:1 / span 2;margin-top:1px;font:500 16px/19px Arial,sans-serif;text-align:center;color:#f3f1e4;width:19px;height:19px;background:#29322f;border:1px solid #d8ddca}
+.employer-link:hover:before,.employer-link:focus-visible:before{background:#104d54}
+.employer-link span,.employer-link small{grid-column:2}
+.employer-note{background-image:
+  linear-gradient(#cfd5c5,#cfd5c5),linear-gradient(#cfd5c5,#cfd5c5),
+  linear-gradient(#cfd5c5,#cfd5c5),linear-gradient(#cfd5c5,#cfd5c5),
+  linear-gradient(#cfd5c5,#cfd5c5),linear-gradient(#cfd5c5,#cfd5c5),
+  linear-gradient(#cfd5c5,#cfd5c5),linear-gradient(#cfd5c5,#cfd5c5);
+  background-size:12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px;
+  background-position:5px 5px,5px 5px,calc(100% - 5px) 5px,calc(100% - 5px) 5px,5px calc(100% - 5px),5px calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) calc(100% - 5px);
+  background-repeat:no-repeat;background-color:rgba(35,48,42,.94)}
