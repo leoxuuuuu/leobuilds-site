@@ -142,18 +142,18 @@ header nav{gap:12px}
 .marker[data-id="profile"] > span { top: calc(50% - 11.5px); left: calc(50% + 11px); font-size: 11px; line-height: 23px; }
 .marker[data-id="cpr"] > span { left: auto; right: calc(50% + 9px); border-right: 0; border-left: 1px solid #c4c8b5; }
 
-/* Employer view (?for=company): emphasis only, the text stays the same */
+/* Employer view (?for=company): emphasis only, the text stays the same. Styled like the Projects list. */
 .working-area{position:relative}
-.employer-note{position:absolute;z-index:6;top:16px;left:16px;width:min(360px,calc(100% - 32px));background:rgba(240,237,227,.97);color:var(--ink);border:1px solid #c9c6b8;border-left:3px solid #c98a4b;padding:14px 18px 16px;box-shadow:0 10px 28px rgba(18,26,23,.22)}
-.employer-eyebrow{font:600 .68rem "Bahnschrift",Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#8a5a2b;margin:0 0 .45rem}
-.employer-text{font:.88rem/1.55 "Segoe UI",Arial,sans-serif;margin:0 1.2rem .8rem 0;color:#2c3531}
-.employer-links{display:grid;gap:0;border-top:1px solid #d6d2c4}
-.employer-link{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;border:0;border-bottom:1px solid #d6d2c4;background:transparent;padding:8px 2px;text-align:left;font-size:.84rem}
-.employer-link small{color:#6b736a;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.employer-link span:after{content:" \2192";color:#a8703c}
+.employer-note{position:absolute;z-index:6;top:12px;left:clamp(10px,3vw,58px);width:min(332px,calc(100% - 20px));padding:12px 18px 8px;color:#f1efe5;background:rgba(35,48,42,.94);border:1px solid #889281}
+.employer-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
+.employer-head h2{font:400 1.25rem Georgia,serif;margin:0}
+.employer-close{font:inherit;font-size:.73rem;color:inherit;border:1px solid #738276;background:transparent;padding:5px 8px}
+.employer-text{font:.84rem/1.5 "Segoe UI",Arial,sans-serif;color:#e4e6dc;margin:0 0 8px}
+.employer-links{display:grid}
+.employer-link{display:block;width:100%;min-width:0;text-align:left;color:inherit;border:0;border-top:1px solid #6d796c;background:transparent;padding:8px 0}
+.employer-link span{display:block;font-size:1rem;line-height:1.2}
+.employer-link small{display:block;color:#d3d8cb;font-size:.7rem}
 .employer-link:hover span{text-decoration:underline;text-underline-offset:.2em}
-.employer-close{position:absolute;top:6px;right:8px;border:0;background:transparent;font-size:1.25rem;line-height:1;padding:4px 6px;color:#5e665f}
-.employer-close:hover{color:var(--ink)}
 .has-detail .employer-note{display:none}
 .marker.featured{z-index:2}
 .marker.featured:before{background:#bc692e;border-color:#f3e2c8;box-shadow:0 0 0 4px rgba(232,170,96,.38),0 0 14px 4px rgba(232,170,96,.45)}
@@ -164,7 +164,5 @@ header nav{gap:12px}
 .station-button.featured{color:#f0c58d}
 #projects .project-row.featured h3:after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;vertical-align:middle;background:#e2a35c}
 mark.employer-mark{background:linear-gradient(transparent 38%,rgba(240,196,120,.7) 38%);color:inherit;padding:0 1px}
-@media(max-width:740px){.employer-note{top:10px;left:10px;width:calc(100% - 20px);padding:11px 14px 12px}.employer-text{font-size:.83rem}.employer-link small{display:none}}
+@media(max-width:740px){.employer-note{top:10px;left:10px;width:calc(100% - 20px)}.employer-link small{display:none}}
 .employer-view.has-detail #markers{visibility:hidden}
-.employer-link span{white-space:nowrap;flex:none}.employer-link small{min-width:0}
-.employer-links>.employer-link{min-width:0}.employer-link small{flex:1 1 auto;text-align:right}
