@@ -8,8 +8,10 @@ const dist = resolve('sites/leo-xu-workbench/dist');
 await mkdir(dist, {recursive: true});
 const read = path => readFile(resolve(project,path),'utf8');
 const model = await readFile(resolve(project,'public/assets/workshop.glb'));
-const version = createHash('sha256').update(model).update(await read('src/main.js')).update(await read('src/local-scene.js')).digest('hex').slice(0,12);
+const version = createHash('sha256').update(model).update(await read('src/main.js'))
+  .update(await read('src/local-scene.js')).update(await read('src/style.css')).update(await read('public/projects.json')).update(await read('public/employers.json').catch(()=>'')).digest('hex').slice(0,12);
 const entry = (await read('index.html'))
+  .replace('href="./src/style.css"', `href="./src/style.css?v=${version}"`)
   .replace('src="./assets/view-wide.jpg"', `src="./assets/view-wide.jpg?v=${version}"`)
   .replace('<script type="module" src="./src/main.js"></script>', `<meta name="offline-workbench" content="true">\n  <meta name="workbench-compressed" content="${version}">\n  <script type="module" src="./src/main.js?v=${version}"></script>`);
 await writeFile(resolve(dist,'index.html'),entry);

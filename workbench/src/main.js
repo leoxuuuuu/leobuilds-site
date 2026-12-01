@@ -10,7 +10,7 @@ const asset = (path) => {
   const embedded = globalThis.workbenchAsset?.(path);
   if (embedded) return embedded;
   const url = new URL(path, document.baseURI);
-  if (sceneRevision && /^\.\/(?:assets\/(?:view-|workshop\.|hotspots\.json|cameras\.json)|src\/local-scene\.js)/.test(path)) {
+  if (sceneRevision && /^\.\/(?:assets\/(?:view-|workshop\.|hotspots\.json|cameras\.json)|src\/local-scene\.js|projects\.json|employers\.json)/.test(path)) {
     url.searchParams.set('v',sceneRevision);
   }
   return url.href;
@@ -408,7 +408,7 @@ async function boot() {
         const photo = project.thumb || project.media?.find((item) => item.type !== 'video')?.src;
         if (photo) {
           const img = el('img');
-          img.src = asset(photo); img.alt = ''; img.loading = 'lazy';
+          img.src = asset(photo); img.alt = ''; img.loading = 'lazy'; img.width = 54; img.height = 54;
           open.append(img);
         }
         const words = el('div');
