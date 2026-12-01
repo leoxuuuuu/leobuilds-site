@@ -389,26 +389,35 @@ async function boot() {
     }
   }
   if (employer?.note) {
-    // A plain notice strip along the top of the workshop. Project names in the note become links.
+    // Note card: the employer's note, then one row per marked project with its own photo.
     const note = el('aside', '', 'employer-note');
     note.setAttribute('aria-label', 'Note for this visit');
-    const text = el('p');
-    let rest = employer.note;
-    const names = featured.map((id) => [id, byId.get(id).short]).filter(([, name]) => rest.includes(name));
-    while (rest) {
-      const hits = names.map(([id, name]) => [id, name, rest.indexOf(name)]).filter(([, , at]) => at >= 0).sort((a, b) => a[2] - b[2]);
-      if (!hits.length) { text.append(rest); break; }
-      const [id, name, at] = hits[0];
-      text.append(rest.slice(0, at));
-      const open = el('a', name);
-      open.href = '#project-' + id;
-      open.addEventListener('click', (event) => { event.preventDefault(); navigate(id, open); });
-      text.append(open);
-      rest = rest.slice(at + name.length);
-    }
+    const code = Object.keys(employers).find((key) => key.toLowerCase() === employerCode);
+    const head = el('div', '', 'employer-head');
     const close = button('Close', 'employer-close', () => { note.remove(); toggle.focus({preventScroll: true}); });
     close.setAttribute('aria-label', 'Close note');
-    note.append(text, close);
+    head.append(el('h2', 'For ' + (employer.name || code)), close);
+    note.append(head, el('p', employer.note.replace(/(\w)-(\w)/g, '$1\u2011$2'), 'employer-text'));
+    if (featured.length) {
+      const list = el('div', '', 'employer-links');
+      for (const id of featured) {
+        const project = byId.get(id);
+        const open = el('a', '', 'employer-link');
+        open.href = '#project-' + id;
+        open.addEventListener('click', (event) => { event.preventDefault(); navigate(id, open); });
+        const photo = project.thumb || project.media?.find((item) => item.type !== 'video')?.src;
+        if (photo) {
+          const img = el('img');
+          img.src = asset(photo); img.alt = ''; img.loading = 'lazy';
+          open.append(img);
+        }
+        const words = el('div');
+        words.append(el('span', project.title), el('small', project.discipline));
+        open.append(words);
+        list.append(open);
+      }
+      note.append(list);
+    }
     document.querySelector('.working-area').append(note);
   }
   const syncHash = () => {

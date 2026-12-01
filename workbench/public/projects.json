@@ -255,7 +255,8 @@
           "label": "View the firmware on GitHub",
           "url": "https://github.com/leoxuuuuu/dc-power-analyzer"
         }
-      ]
+      ],
+      "thumb": "./assets/analyzer.jpg"
     },
     {
       "id": "motiontrack",
@@ -318,7 +319,8 @@
           "label": "Download my Fusion enclosure",
           "url": "./assets/MotionTrack-enclosure.f3d"
         }
-      ]
+      ],
+      "thumb": "./assets/motiontrack.jpg"
     },
     {
       "id": "bike",
@@ -381,7 +383,8 @@
           "label": "Team CAD repository",
           "url": "https://github.com/Electrium-Mobility/S25Bike_CAD"
         }
-      ]
+      ],
+      "thumb": "./assets/bike-bay.jpg"
     },
     {
       "id": "printer",
