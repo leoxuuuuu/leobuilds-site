@@ -97,6 +97,10 @@
         {
           "title": "Running the project",
           "body": "For nationals we had to deliver the car, a pit display, three portfolios, engineering drawings and a verbal presentation under 10 minutes. Everything was due March 26, and our sponsors had to approve it by March 31. Each deliverable had an acceptance checklist and one person responsible for it.\n\nEvery member, me included, sent the team a status report by email every two weeks. We built our risk register from a Google Form sent to the team, partners and sponsors, and rated each risk by likelihood and impact. We budgeted CAD 2,035 and spent CAD 1,998.14, not counting travel. Pit display printing ran over (CAD 410 against 300), while registration and car manufacturing came in under.\n\nTwo problems pushed the schedule. The CNC machine kept failing on the top cut, which held up manufacturing and put the quality of the bodies in doubt. We called an emergency meeting, added the fix to the RACI matrix and the Gantt chart, and used the spare model blocks we had bought because we'd listed a material shortage as a risk. Later, a teammate was sick for a week, and the person marked Accountable in the RACI took over their tasks."
+        },
+        {
+          "title": "Problems I solved",
+          "body": "Our first cuts came out too shallow. I used leftover foam blocks to try different machine settings, so we didn't spend the blocks other teams also needed. After several rounds of trial and error, we decided together to scale the cut depth by 3, which made the router cut at about the right height."
         }
       ],
       "note": "Both the clamped blank and the blue display body use our v16 STL. I’ve shown the tabs on the blank. The wheels and wings on the display model follow our finished-car render.",
@@ -257,7 +261,13 @@
           "url": "https://github.com/leoxuuuuu/dc-power-analyzer"
         }
       ],
-      "thumb": "./assets/analyzer.jpg"
+      "thumb": "./assets/analyzer.jpg",
+      "sections": [
+        {
+          "title": "Problems I solved",
+          "body": "The voltage on the OLED didn't match my multimeter. I compared the two at several voltages, and every reading was off by the same ratio, so I scaled the bus voltage by 0.95 in the firmware. Because the error was a constant ratio and not a fixed offset, one multiplier fixed it across the range."
+        }
+      ]
     },
     {
       "id": "motiontrack",
@@ -266,7 +276,7 @@
       "discipline": "Wearables · Fusion CAD · FDM · Sept–Dec 2026",
       "summary": "Our four-person ECE 198 team built a forearm wearable that counts exercise reps and logs each set on an iPhone. The brief came from CCCARE, where people exercising between supervised sessions have to count and write down their own sets.",
       "role": "I designed the hardware layout, modelled the case in Fusion, made the renders and printed the enclosure on an FDM printer. I wired the prototype and put the OLED in the lid so you can read the count with the case strapped to your forearm. The case also holds the motion sensor tight against the arm, so it moves with the forearm.",
-      "team": "An MPU6050 sends acceleration and rotation to an ESP32 over I²C, and the ESP32 counts the reps itself. A rep starts when the forearm rotates, has to pass a minimum tilt for the chosen exercise, and only counts when the arm comes back near its starting angle. Partial lifts and holds at the top don't add a rep. The OLED shows the count on a second I²C bus.\n\nIn the iPhone app you pick the exercise and target, which go to the wearable over Bluetooth LE, and the count comes back live. If Bluetooth drops during a set, the wearable keeps counting. When the set ends, the phone sends the exercise, rep count and time to our server, and holds the record until it has internet. The app can also estimate pulse with the phone camera. Power comes from a 9 V battery through a breadboard regulator that supplies the 3.3 V rail.",
+      "team": "An MPU6050 sends acceleration and rotation to an ESP32 over I²C, and the ESP32 counts the reps itself. A rep starts when the forearm rotates, has to pass a minimum tilt for the chosen exercise, and only counts when the arm comes back near its starting angle. Partial lifts and holds at the top don't add a rep. The OLED shows the count on a second I²C bus.\n\nIn the iPhone app you pick the exercise and target, which go to the wearable over Bluetooth LE, and the count comes back live. If Bluetooth drops during a set, the wearable keeps counting. When the set ends, the phone sends the exercise, rep count and time to our server, and holds the record until it has internet. The app can also estimate pulse with the phone camera. We started with a 9 V battery and a breadboard regulator on the 3.3 V rail, and the final prototype ran from a power bank.",
       "result": "In five trials against 50 reference reps per exercise, the wearable counted 45 biceps curls (90%), 42 shoulder presses (84%) and 40 back rows (80%). These compare total counts, so a missed rep and an extra one can cancel out. The next round of tests would vary strap position, speed and range of motion.",
       "note": "The phone demo includes an example BPM reading. My Fusion render and exploded assembly show how the case fits together.",
       "media": [
@@ -312,7 +322,7 @@
         "ESP32 DOIT DevKit V1",
         "MPU6050 motion sensor",
         "SSD1306 OLED",
-        "9 V battery and 3.3 V breadboard power module",
+        "Power bank (earlier a 9 V battery and breadboard power module)",
         "FDM enclosure and nylon arm strap"
       ],
       "links": [
@@ -325,7 +335,13 @@
           "url": "https://github.com/will-iam08/motiontrack"
         }
       ],
-      "thumb": "./assets/motiontrack.jpg"
+      "thumb": "./assets/motiontrack.jpg",
+      "sections": [
+        {
+          "title": "Problems I solved",
+          "body": "Our first heart-rate sensor was too noisy, so we averaged its readings and filtered out the noise. Then the sensor broke, and I suggested measuring pulse with the iPhone camera instead (photoplethysmography, or PPG), which is how the app does it now.\n\nThe supply also couldn't keep Bluetooth LE running steadily. We first tried a battery that could deliver more current, and when the breadboard power module broke, we switched to a power bank. Then the OLED broke 20 minutes before our presentation, and we rewrote the display code for a replacement screen in time to present."
+        }
+      ]
     },
     {
       "id": "bike",
@@ -389,7 +405,13 @@
           "url": "https://github.com/Electrium-Mobility/S25Bike_CAD"
         }
       ],
-      "thumb": "./assets/bike-bay.jpg"
+      "thumb": "./assets/bike-bay.jpg",
+      "sections": [
+        {
+          "title": "Problems I solved",
+          "body": "When we tested the Hall sensors by passing a magnet over them, they responded only once in many tries. A sensor that works even once is probably fine, so that pointed to the wiring and not the sensors. Following the harness from there, we found the broken 6-pin Hall sensor connector."
+        }
+      ]
     },
     {
       "id": "printer",
@@ -520,6 +542,37 @@
           "src": "./assets/cpr-redacted.png",
           "caption": "Canadian Red Cross certificate with the number redacted.",
           "enlarge": true
+        }
+      ]
+    },
+    {
+      "id": "oscilloscope",
+      "listOnly": true,
+      "short": "LC filter resonance",
+      "title": "LC filter resonance",
+      "discipline": "Circuits · Oscilloscope · Signal analysis",
+      "thumb": "./assets/scope-sweep-poster.jpg",
+      "summary": "A lab where I measured how an LC band-pass filter responds across frequency, using a function generator and an Agilent DSO-X 2002A oscilloscope.",
+      "role": "I swept a sine wave from about 14 to 33 kHz and read the input and output peak-to-peak voltages, the frequency and the phase off the scope at each step. I plotted the output-to-input voltage ratio and the phase against frequency. The ratio peaked at about 0.8 near 23.5 kHz, where the phase also crossed zero, so that's where the filter resonates.",
+      "result": "Next I set the generator to 7.83 kHz, about a third of the resonance. A sine wave came out at about 115 mVpp, but a square wave came out at about 690 mVpp. A square wave also contains odd harmonics, and its third harmonic at about 23.5 kHz lands on the resonance, so the filter lets it through. The output still repeats at 7.83 kHz, but the ripple riding on it is that third harmonic.",
+      "media": [
+        {
+          "src": "./assets/scope-sweep.mp4",
+          "poster": "./assets/scope-sweep-poster.jpg",
+          "type": "video",
+          "caption": "Sweeping the sine input through resonance. At 23.48 kHz the output is 1.17 Vpp against 1.45 Vpp in, with almost no phase shift."
+        },
+        {
+          "src": "./assets/scope-ratio-plot.png",
+          "caption": "My plot of output-to-input voltage ratio against frequency, peaking near 23.5 kHz."
+        },
+        {
+          "src": "./assets/scope-square-both.jpg",
+          "caption": "A 7.83 kHz square wave in (yellow) and the filtered output (green), 690 mVpp, carrying its third harmonic."
+        },
+        {
+          "src": "./assets/scope-square-wave.jpg",
+          "caption": "The output alone at 7.83 kHz."
         }
       ]
     },
