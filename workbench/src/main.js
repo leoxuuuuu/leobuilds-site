@@ -154,7 +154,7 @@ async function boot() {
     get('reset-view').hidden=!viewer || Boolean(selected) || compact.matches;
   }
   function fallbackPhoto(){
-    const source = selected === 'analyzer' && variant === 'pcb' ? 'pcb' : selected || 'wide';
+    const source = selected === 'analyzer' && variant === 'pcb' ? 'pcb' : (selected && !byId.get(selected)?.listOnly ? selected : 'wide');
     image.src=asset('./assets/view-'+source+'.jpg');
     image.alt=selected ? titles[selected]+' in the workshop' : 'The Aries robot on the floor beside the CNC, electronics benches, model aircraft, printer and e-bike.';
     image.style.objectFit=selected?'cover':'fill';
@@ -310,7 +310,7 @@ async function boot() {
     fallbackPhoto();
     if (selected) { viewport.scrollLeft=0; image.style.height='100%';image.style.top='0'; }
     else { requestAnimationFrame(()=>{viewport.scrollLeft=savedScroll;fallbackMarkers();}); }
-    viewer?.focus(selected);
+    viewer?.focus(byId.get(selected)?.listOnly ? undefined : selected);
     if (!selected) {
       details.replaceChildren();
       if (focus) {
@@ -348,7 +348,21 @@ async function boot() {
   }
 
   for (const project of all) {
-  
+    if (project.listOnly) {
+      // Projects without a station in the room only appear in the Projects menu.
+      const row = el('a', '', 'project-row');
+      row.href = '#project-' + project.id;
+      const title = el('div');
+      title.append(el('h3', project.title), el('small', project.discipline));
+      row.append(title);
+      row.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        navigate(project.id, toggle);
+      });
+      get('project-list').append(row);
+      continue;
+    }
     const name = project.id === 'profile' ? 'Laptop and profile links' : project.short;
     const pin = button('', 'marker', (event) => navigate(project.id, event.currentTarget));
     pin.setAttribute('aria-label', 'Open ' + name);
@@ -490,7 +504,7 @@ async function boot() {
       toolbar();
       syncMotion();
       viewer.setVariant(variant);
-      viewer.focus(selected, true);
+      viewer.focus(byId.get(selected)?.listOnly ? undefined : selected, true);
       syncPrintControl();
     } catch (error) {
       get('mode-label').textContent = 'Workshop preview';

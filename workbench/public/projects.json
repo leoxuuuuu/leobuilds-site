@@ -319,6 +319,10 @@
         {
           "label": "Download my Fusion enclosure",
           "url": "./assets/MotionTrack-enclosure.f3d"
+        },
+        {
+          "label": "Team code on GitHub",
+          "url": "https://github.com/will-iam08/motiontrack"
         }
       ],
       "thumb": "./assets/motiontrack.jpg"
@@ -516,6 +520,64 @@
           "src": "./assets/cpr-redacted.png",
           "caption": "Canadian Red Cross certificate with the number redacted.",
           "enlarge": true
+        }
+      ]
+    },
+    {
+      "id": "website",
+      "listOnly": true,
+      "short": "This website",
+      "title": "leobuilds.ca",
+      "discipline": "Web development · Blender · WebGL",
+      "thumb": "./assets/website-v3.jpg",
+      "summary": "My portfolio site. It opens on a 3D workshop by a lake, and each object on the benches opens one of my projects.",
+      "role": "I came up with the idea and directed every version: how the room looks, which object stands for which project, and what each project page says. I supplied the photos, CAD files and facts. The code and the Blender build scripts were written with AI coding tools, Codex for the first two versions and Claude after that, and I checked each release before uploading it to Cloudflare Pages.",
+      "sections": [
+        {
+          "title": "How it works",
+          "body": "Python scripts build the scene in Blender and bake its lighting. The site draws the room with a small WebGL renderer that uses no outside libraries. A still render loads first, so the project links work before the 3D model arrives. All project text, photos and links live in one JSON file, and Cloudflare Pages hosts the site."
+        },
+        {
+          "title": "Version 1 · November 23, 2026",
+          "body": "The first version put the projects in an indoor workshop with steel-framed windows. It had stations for STEM Racing, the DC analyzer, MotionTrack, the FDM printer, the 737 livery and the Stealth e-bike, plus unlabelled markers on the monitor and laptop. A white placeholder car still sat beside the blue STEM Racing car.",
+          "media": [
+            {
+              "src": "./assets/website-v1.jpg",
+              "caption": "Version 1, November 23, 2026: the indoor workshop."
+            }
+          ]
+        },
+        {
+          "title": "Version 2 · November 25, 2026",
+          "body": "I moved the workshop to a lakeshore, with timber-framed windows, an oak floor and a treeline across the water. I added Spartan Apex's Aries robot, the refillable marker and an About me station on the laptop, and took out the placeholder car. Plants, a CFD print on the pegboard and a cyclist riding past outside came in too.",
+          "media": [
+            {
+              "src": "./assets/website-v2.jpg",
+              "caption": "Version 2, November 25, 2026: the lakeshore workshop."
+            }
+          ]
+        },
+        {
+          "title": "Version 3 · December 1, 2026",
+          "body": "The first aid and CPR certificate now hangs in its own frame, and the trees outside became birches with separate branches and leaves. The CNC hose and the printer's filament follow their moving heads, and the 737 flies past the windows trailing contrails. Rain rolls in after a few seconds and the foliage changes with the season, with buttons to pause the motion. I also added a privacy page, tailored views for employers, fixes so browsers don't mix old and new files, and published the source on GitHub.",
+          "media": [
+            {
+              "src": "./assets/website-v3.jpg",
+              "caption": "Version 3, December 1, 2026: the site as it is now."
+            }
+          ]
+        }
+      ],
+      "media": [
+        {
+          "src": "./assets/website-v3.jpg",
+          "caption": "Version 3, December 1, 2026: the site as it is now."
+        }
+      ],
+      "links": [
+        {
+          "label": "Site source on GitHub",
+          "url": "https://github.com/leoxuuuuu/leobuilds-site"
         }
       ]
     }
